@@ -187,6 +187,29 @@ h2{color:#9FB0CC;font-size:13px;text-transform:uppercase;letter-spacing:.08em;ma
 .mhl{position:absolute;top:0;left:0;border-radius:999px;background:#173B36;border:1px solid #3DD9C5;z-index:0;transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1)}
 .mfilter.has-hl .mchip[aria-pressed=true]{background:transparent;border-color:transparent}
 .eta{margin:8px 0 0;font-size:13px;color:#FAC775}
+
+/* ---- usability pass ---- */
+.stat{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;font-size:13px;font-weight:500;padding:5px 12px 5px 10px;border-radius:999px;border:1px solid #232D45;background:#121829;color:#C9D3E6;max-width:100%}
+.stat .d{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.stat.on{color:#5DCAA5;border-color:#1F5A4E;background:#0F2420}
+.stat.on .d{box-shadow:0 0 0 0 rgba(93,202,165,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(93,202,165,.55)}70%{box-shadow:0 0 0 8px rgba(93,202,165,0)}100%{box-shadow:0 0 0 0 rgba(93,202,165,0)}}
+.stat.off{color:#F09595;border-color:#5A2630;background:#24121A}
+.stat.old{color:#9FB0CC}
+.stat .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hchart{display:flex;align-items:flex-end;gap:2px;height:46px;margin-top:6px;position:relative;z-index:1}
+.hchart .b{flex:1;min-width:0;background:#F4C0D1;border-radius:2px 2px 0 0;opacity:.85;min-height:2px}
+.hchart .b.z{background:#2A3654;opacity:1}
+.hchart .b.now{background:#FFE3EC;opacity:1}
+.hchart .b.fut{background:transparent;border-bottom:2px dotted #232D45}
+.hcax{display:flex;justify-content:space-between;font-size:11px;color:#6B7890;position:relative;z-index:1}
+.csub{margin-top:2px;font-size:12px}
+.gap{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px 12px;border-radius:10px;background:#24121A;border:1px dashed #5A2630;color:#F09595;font-size:13px}
+.rare.none{padding:0 14px;border-style:dashed;border-color:#3A3020;background:transparent}
+.rare.none .empty{padding:10px 0;font-size:13px;text-align:left}
+.mfilter.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.mfilter.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.mfilter.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 </style>
 </head>
 <body>
@@ -195,6 +218,7 @@ h2{color:#9FB0CC;font-size:13px;text-transform:uppercase;letter-spacing:.08em;ma
 <span class="shop" id="shop"></span>
 <h1 id="title">AA Farm Tracker</h1>
 <p class="sub" id="updated">กำลังโหลด…</p>
+<div class="stat" id="stat" hidden></div>
 </header>
 <section class="cust" id="cust" aria-label="ข้อมูลงานฟาร์ม">
 <div class="who"><div class="avatar" id="cAv" aria-hidden="true"></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start"><div class="lb">ไอดี Roblox</div><div class="nm" id="cName"></div><span class="status" id="cStatus"></span></div></div>
@@ -213,9 +237,10 @@ h2{color:#9FB0CC;font-size:13px;text-transform:uppercase;letter-spacing:.08em;ma
 <span class="l" id="heroLabel">Summer Pearls วันนี้</span>
 <div class="n"><span id="heroIcon"></span><span id="heroVal">–</span></div>
 <span class="l" id="heroSub"></span>
+<div class="hchart" id="hchart" aria-hidden="true"></div><div class="hcax" id="hcax"></div>
 </section>
 <div class="grid2">
-<div class="card"><p class="l">ชาเล้นชนะ</p><p class="v" id="chal">–</p></div>
+<div class="card"><p class="l" id="chalL">ชาเล้นครึ่งชม. ชนะ</p><p class="v" id="chal">–</p><p class="l csub" id="chalSub" hidden></p></div>
 <div class="card"><p class="l" id="tile2l">ชาเล้นครึ่งชม.ถัดไป</p><p class="v" id="tile2">–</p></div>
 </div>
 <h2>ของหายาก</h2>
@@ -320,7 +345,8 @@ const isRare = (k) => isUnit(k) || /portal|perfect stat cube|stat cube|trait cry
 const iconFor = (k) => ICONS[k] || (isUnit(k) ? ICONS._unit : /portal/i.test(k) ? ICONS._portalgeneric : ICONS._default);
 const label = (k) => k.replace(/^Unit: /, '');
 const isChal = (r) => r.mode === 'Daily' || r.mode === 'Half hourly';
-let ALL = [], RANGE = 'today', SHOW = 30, MODE = 'all';
+const FIRST = () => (window.innerWidth < 760 ? 10 : 30);
+let ALL = [], RANGE = 'today', SHOW = FIRST(), MODE = 'all', UPD = null, LASTLINE = null;
 const CID = new URLSearchParams(location.search).get('c');
 let JOB = null;
 function readHeaders(text) {
@@ -379,8 +405,8 @@ function setupMascot() {
   const rareKey = last ? Object.keys(last.items).find(isRare) : null;
   const b = document.getElementById('bubble');
   const qm = new URLSearchParams(location.search).get('mood');
-  const idle = last ? (Date.now() - last.end) / 60000 : 999;
-  let mood = qm || (!last ? 'sleep' : idle > 60 && !(JOB && JOB.end) ? 'sleep' : last.result === 'loss' ? 'sad' : (last.result === 'win' || Object.keys(last.items).length) ? 'happy' : 'normal');
+  const idle = last ? ((UPD || new Date()) - last.end) / 60000 : 999;
+  let mood = qm || (!last ? 'sleep' : idle > 30 && !(JOB && JOB.end) ? 'sleep' : last.result === 'loss' ? 'sad' : (last.result === 'win' || Object.keys(last.items).length) ? 'happy' : 'normal');
   if (!MOODS[mood]) mood = 'normal';
   const setFrames = (root, pair) => { root.querySelector('.f1').innerHTML = pair[0]; root.querySelector('.f2').innerHTML = pair[1]; };
   const qo = new URLSearchParams(location.search).get('outfit');
@@ -484,7 +510,7 @@ function switchMode(key) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ghost = reduce ? null : rb.cloneNode(true);
   const oldScroll = rb.scrollTop, oldH = rb.offsetHeight;
-  MODE = key; SHOW = 30; render();
+  MODE = key; SHOW = FIRST(); render();
   const chips2 = [...mf.querySelectorAll('.mchip')];
   const nb = chips2.find((b) => b.getAttribute('aria-pressed') === 'true');
   slideHl(from, nb);
@@ -529,6 +555,74 @@ function switchMode(key) {
   anims[1].onfinish = () => { if (SW === done) done(false); };
 }
 
+function dur(ms) {
+  const m = Math.round(ms / 60000), h = Math.floor(m / 60);
+  return h ? h + ' ชม.' + (m % 60 ? ' ' + (m % 60) + ' นาที' : '') : m + ' นาที';
+}
+function fadeChips() {
+  const mf = document.getElementById('mfilter');
+  const upd = () => {
+    mf.classList.toggle('fade-l', mf.scrollLeft > 4);
+    mf.classList.toggle('fade-r', mf.scrollLeft + mf.clientWidth < mf.scrollWidth - 4);
+  };
+  if (!mf._fade) { mf._fade = true; mf.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); }
+  requestAnimationFrame(upd);
+}
+function drawChart(runs) {
+  const box = document.getElementById('hchart'), ax = document.getElementById('hcax');
+  box.replaceChildren(); ax.replaceChildren();
+  const now = UPD || new Date();
+  let buckets = [], labels = [];
+  if (RANGE === 'today') {
+    for (let h = 0; h < 24; h++) buckets.push({ v: 0, t: pad(h) + ':00', fut: h > now.getHours(), now: h === now.getHours() });
+    for (const r of runs) buckets[r.end.getHours()].v += r.items['Summer Pearls'] || 0;
+    labels = ['00', '06', '12', '18', '24'];
+  } else {
+    let days = RANGE === '7d' ? 7 : 14;
+    if (RANGE === 'all' && runs.length) days = Math.min(30, Math.max(2, Math.ceil((now - runs[0].end) / 86400000) + 1));
+    for (let i = days - 1; i >= 0; i--) {
+      const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+      buckets.push({ v: 0, k: dayKey(d), t: d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }), now: i === 0 });
+    }
+    const idx = {}; buckets.forEach((b, i) => { idx[b.k] = i; });
+    for (const r of runs) { const i = idx[dayKey(r.end)]; if (i != null) buckets[i].v += r.items['Summer Pearls'] || 0; }
+    labels = [buckets[0].t, buckets[buckets.length - 1].t];
+  }
+  const max = Math.max(1, ...buckets.map((b) => b.v));
+  for (const b of buckets) {
+    const d = el('div', 'b' + (b.fut ? ' fut' : !b.v ? ' z' : '') + (b.now && b.v ? ' now' : ''));
+    if (!b.fut) d.style.height = Math.max(4, b.v / max * 100) + '%';
+    d.title = b.t + ' · ' + fmt(b.v) + ' Pearls';
+    box.append(d);
+  }
+  for (const l of labels) ax.append(el('span', null, l));
+}
+function renderStatus() {
+  const st = document.getElementById('stat'); if (!st || !LASTLINE) return;
+  const m = /^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)  /.exec(LASTLINE.line);
+  if (!m) return;
+  const lastT = new Date(m[1].replace(' ', 'T'));
+  const upd = UPD || new Date();
+  const stale = (Date.now() - upd) / 60000;
+  let cls, txt;
+  if (CID && JOB && JOB.end) { cls = 'old'; txt = 'งานนี้ฟาร์มเสร็จแล้ว'; }
+  else if (stale > 90) { cls = 'old'; txt = 'ข้อมูลไม่อัพเดตมา ' + dur(Date.now() - upd) + ' · คอมอาจปิดอยู่'; }
+  else if ((upd - lastT) / 60000 > 30) { cls = 'off'; txt = 'มาโครหยุดอยู่ · ไม่มีความเคลื่อนไหวมา ' + dur(upd - lastT); }
+  else {
+    cls = 'on';
+    const t = LASTLINE.tail;
+    let doing = 'กำลังฟาร์ม';
+    let mm;
+    if ((mm = /Summer Map Detected: (.+)$/m.exec(t))) doing += ' · ซัมเมอร์ ' + mm[1].trim();
+    else if ((mm = /Map Detected: Loading (.+?)Challenge\.txt/m.exec(t))) doing += ' · ชาเล้น ' + mm[1].replace(/([a-z])([A-Z])/g, '$1 $2');
+    else if (/Joining Half Hourly challenge/.test(t)) doing += ' · ชาเล้นครึ่งชม.';
+    else if (/Joining Daily challenge/.test(t)) doing += ' · Daily challenge';
+    else if (ALL.length) doing += ' · เพิ่งจบ ' + (ALL[ALL.length - 1].map || TH_MODE[ALL[ALL.length - 1].mode] || '');
+    txt = doing;
+  }
+  st.className = 'stat ' + cls; st.replaceChildren(el('span', 'd'), el('span', 'tx', txt)); st.hidden = false;
+}
+
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
 function render() {
@@ -546,9 +640,16 @@ function render() {
   document.getElementById('heroSub').textContent = sMins
     ? '~' + fmt(pearls / (sMins / 60)) + ' ต่อชั่วโมงที่เล่นซัมเมอร์ · ' + summerRuns.length + ' รอบ'
     : 'ยังไม่มีรอบซัมเมอร์ในช่วงนี้';
+  drawChart(runs);
 
   const ch = runs.filter(isChal);
-  document.getElementById('chal').textContent = ch.length ? ch.filter((r) => r.result === 'win').length + ' / ' + ch.length : '–';
+  const hh = ch.filter((r) => r.mode === 'Half hourly'), dd = ch.filter((r) => r.mode === 'Daily');
+  const wins = (a) => a.filter((r) => r.result === 'win').length;
+  const main = hh.length ? hh : dd;
+  document.getElementById('chalL').textContent = hh.length || !dd.length ? 'ชาเล้นครึ่งชม. ชนะ' : 'Daily challenge ชนะ';
+  document.getElementById('chal').textContent = main.length ? wins(main) + ' / ' + main.length : '–';
+  const cs = document.getElementById('chalSub');
+  if (hh.length && dd.length) { cs.textContent = 'Daily ' + wins(dd) + ' / ' + dd.length; cs.hidden = false; } else cs.hidden = true;
   if (RANGE === 'today' && !CID) {
     const n = new Date(); n.setSeconds(0, 0); n.setMinutes(n.getMinutes() < 30 ? 30 : 60);
     document.getElementById('tile2l').textContent = 'ชาเล้นครึ่งชม.ถัดไป';
@@ -568,6 +669,7 @@ function render() {
   const tot = {}; for (const x of rare) { const g = isUnit(x.k) ? 'ตัวละคร' : /portal/i.test(x.k) ? 'ประตู' : 'อื่นๆ'; tot[g] = (tot[g] || 0) + x.n; }
   for (const g in tot) rs.append(el('span', 'pill', g + ' ' + fmt(tot[g])));
   const rb2 = document.getElementById('rare'); rb2.replaceChildren();
+  rb2.classList.toggle('none', !rare.length);
   if (!rare.length) rb2.append(el('p', 'empty', 'ยังไม่มีของหายากในช่วงนี้'));
   for (const x of rare.slice().reverse().slice(0, 6)) {
     const row = el('div', 'row'), ic = el('span', 'ic'); ic.innerHTML = icon(x.k);
@@ -578,8 +680,7 @@ function render() {
   const st = document.getElementById('stall');
   const lastEnd = ALL.length ? ALL[ALL.length - 1].end : null;
   const idle = lastEnd ? (Date.now() - lastEnd) / 60000 : 0;
-  if (!CID && lastEnd && idle > 60 && idle < 720) { st.textContent = 'ไม่มีด่านไหนจบมา ' + Math.round(idle) + ' นาทีแล้ว มาโครอาจค้างหรือถูกปิดอยู่'; st.style.display = 'block'; }
-  else st.style.display = 'none';
+  st.style.display = 'none';
 
   const ib = document.getElementById('items'); ib.replaceChildren();
   const keys = Object.keys(items).sort((a, b) => items[b] - items[a]);
@@ -620,11 +721,20 @@ function render() {
     const sub = /summer|infinite/i.test(k) ? null : (w + l ? Math.round(w / (w + l) * 100) + '%' : null);
     mf.append(chipFor(k, TH_MODE[k] || k, rs.length, sub));
   }
+  fadeChips();
   const rb = document.getElementById('runs'); rb.replaceChildren();
   const list = runs.filter((r) => MODE === 'all' || r.mode === MODE).slice().reverse();
   if (!list.length) rb.append(el('p', 'empty', 'ยังไม่มีรอบในช่วงนี้'));
-  let lastDay = null;
+  let lastDay = null, newer = null;
   for (const r of list.slice(0, SHOW)) {
+    if (newer && MODE === 'all') {
+      const gs = (newer.start || newer.end) - r.end;
+      if (gs >= 30 * 60000) {
+        const g = el('div', 'gap', '⏸ หยุด ' + dur(gs) + ' (' + hm(r.end) + '–' + hm(newer.start || newer.end) + ')');
+        rb.append(g);
+      }
+    }
+    newer = r;
     const dk = dayKey(r.end);
     if (RANGE !== 'today' && dk !== lastDay) { rb.append(el('div', 'day', r.end.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' }))); lastDay = dk; }
     const row = el('div', 'row'), ic = el('span', 'ic');
@@ -657,7 +767,7 @@ function render() {
 }
 
 document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
-  RANGE = b.dataset.r; SHOW = 30;
+  RANGE = b.dataset.r; SHOW = FIRST();
   document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   render();
 }));
@@ -690,11 +800,19 @@ if (CID) {
       renderJob();
     }
     const up = /^#updated (\S+) (\S+)/m.exec(text);
+    if (up) UPD = new Date(up[1] + 'T' + up[2]);
+    const lines = text.split('\n').filter((l) => /^\d{4}-/.test(l));
+    if (lines.length) {
+      let k = lines.length - 1;
+      while (k > 0 && !/  (Victory|Defeat) \|/.test(lines[k])) k--;
+      LASTLINE = { line: lines[lines.length - 1], tail: lines.slice(/  (Victory|Defeat) \|/.test(lines[k]) ? k + 1 : 0).join('\n') };
+    }
     const last = ALL.length ? ALL[ALL.length - 1].end : null;
     document.getElementById('updated').textContent =
       (up ? 'อัพเดตล่าสุด ' + up[2].slice(0, 5) + ' (' + up[1].slice(5).split('-').reverse().join('/') + ')' : 'อัพเดตทุกครั้งที่จบด่าน') +
       (last ? ' · รอบล่าสุดจบ ' + hm(last) : '');
     render();
+    renderStatus();
     setupMascot();
   })
   .catch(() => {
