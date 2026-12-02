@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A0E1A">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <title>AA Farm Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
@@ -148,6 +153,40 @@ h2{color:#9FB0CC;font-size:13px;text-transform:uppercase;letter-spacing:.08em;ma
 .mascot.jump .f{animation:jump .55s ease-out 1}
 @keyframes jump{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.15,.8)}55%{transform:translateY(-22px) scale(.9,1.1)}85%{transform:translateY(0) scale(1.1,.9)}100%{transform:translateY(0) scale(1,1)}}
 .mascot.jump .f2{opacity:0}.mascot.jump .f1{opacity:1}
+
+.mfilter{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.mfilter::-webkit-scrollbar{display:none}
+.mchip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #232D45;background:#121829;color:#C9D3E6;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
+.mchip[aria-pressed=true]{background:#173B36;border-color:#3DD9C5;color:#E8ECF5}
+.mchip .mcount{font-size:12px;background:#1E2840;border-radius:999px;padding:1px 7px;color:#9FB0CC}
+.mchip .mwin{font-size:12px;color:#5DCAA5}
+
+/* ---- mode switch: mochi drags the run list ---- */
+.runstage{position:relative;overflow:hidden;padding-top:46px;margin-top:-46px;pointer-events:none}
+.runstage>#runs{pointer-events:auto}
+.ghost{position:absolute;left:0;right:0;top:46px;margin:0;pointer-events:none}
+.drg{position:absolute;z-index:3;pointer-events:none}
+.drg .lean{transform-origin:50% 100%}
+.drg .spr{position:relative}
+.drg .bob{position:absolute;inset:0;animation:dgb .22s ease-in-out infinite}
+.drg .f{position:absolute;inset:0}
+.drg .f1{animation:dg1 .22s steps(1) infinite}.drg .f2{opacity:0;animation:dg2 .22s steps(1) infinite}
+@keyframes dg1{0%{opacity:1}50%{opacity:0}}
+@keyframes dg2{0%{opacity:0}50%{opacity:1}}
+@keyframes dgb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.drg .rope{position:absolute;height:2px;width:30px;background:#C9D3E6;opacity:.7}
+#runs .pre{opacity:0;transform:translateY(14px)}
+#runs .pop{animation:rpop .38s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes rpop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.walkway .mascot{transition:opacity .2s}
+.walkway.away .mascot{opacity:0}
+.wpuff{position:absolute;width:10px;height:10px;border-radius:50%;background:#C9D3E6;opacity:0;pointer-events:none}
+.mfilter{position:relative}
+.mfilter .mchip{position:relative;z-index:1;transition:transform .12s}
+.mfilter .mchip:active{transform:scale(.94)}
+.mhl{position:absolute;top:0;left:0;border-radius:999px;background:#173B36;border:1px solid #3DD9C5;z-index:0;transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1)}
+.mfilter.has-hl .mchip[aria-pressed=true]{background:transparent;border-color:transparent}
+.eta{margin:8px 0 0;font-size:13px;color:#FAC775}
 </style>
 </head>
 <body>
@@ -160,7 +199,7 @@ h2{color:#9FB0CC;font-size:13px;text-transform:uppercase;letter-spacing:.08em;ma
 <section class="cust" id="cust" aria-label="ข้อมูลงานฟาร์ม">
 <div class="who"><div class="avatar" id="cAv" aria-hidden="true"></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start"><div class="lb">ไอดี Roblox</div><div class="nm" id="cName"></div><span class="status" id="cStatus"></span></div></div>
 <div class="meta3"><div><b id="cStart"></b><span>เริ่มฟาร์ม</span></div><div><b id="cHours"></b><span>ชั่วโมงที่ฟาร์ม</span></div><div><b id="cRuns"></b><span>รอบที่จบ</span></div></div>
-<div class="goal" id="cGoal" hidden><div class="gl"><span id="cGoalL"></span><span id="cGoalR"></span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="cBar"><div class="fill" id="cFill"></div></div></div>
+<div class="goal" id="cGoal" hidden><div class="gl"><span id="cGoalL"></span><span id="cGoalR"></span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="cBar"><div class="fill" id="cFill"></div></div><p class="eta" id="cEta" hidden></p></div>
 </section>
 <div class="walkway" id="walkway" aria-hidden="true"><div class="mascot" id="mascot"><div class="flip" style="position:absolute;inset:0"><div class="body" style="position:absolute;inset:0"><div class="f f1"></div><div class="f f2"></div></div></div><div class="bubble" id="bubble"></div></div><div class="mascot baby" id="baby"><div class="flip" style="position:absolute;inset:0"><div class="body" style="position:absolute;inset:0"><div class="f f1"></div><div class="f f2"></div></div></div></div></div>
 <div class="tabs" role="group" aria-label="ช่วงเวลา">
@@ -188,7 +227,8 @@ h2{color:#9FB0CC;font-size:13px;text-transform:uppercase;letter-spacing:.08em;ma
 <div class="list modes" id="modes"></div>
 </div><div class="right">
 <h2>รอบล่าสุด</h2>
-<div class="list" id="runs"></div>
+<div class="mfilter" id="mfilter" role="group" aria-label="กรองตามโหมด"></div>
+<div class="runstage" id="runstage"><div class="list" id="runs"></div></div>
 </div></div>
 <p class="foot">ข้อมูลจาก log ของ Capy · อัพเดตทุกชั่วโมง</p>
 </main>
@@ -269,7 +309,7 @@ function parseRuns(text) {
 }
 if (typeof module !== 'undefined') module.exports = { parseRuns };
 
-const TH_MODE = { 'Half hourly': 'ชาเล้นครึ่งชม.', 'Daily': 'Daily challenge' };
+const TH_MODE = { 'Half hourly': 'ชาเล้นครึ่งชม.', 'Daily': 'Daily challenge', 'Summer': 'ซัมเมอร์' };
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const pad = (n) => String(n).padStart(2, '0');
 const hm = (d) => pad(d.getHours()) + ':' + pad(d.getMinutes());
@@ -280,7 +320,7 @@ const isRare = (k) => isUnit(k) || /portal|perfect stat cube|stat cube|trait cry
 const iconFor = (k) => ICONS[k] || (isUnit(k) ? ICONS._unit : /portal/i.test(k) ? ICONS._portalgeneric : ICONS._default);
 const label = (k) => k.replace(/^Unit: /, '');
 const isChal = (r) => r.mode === 'Daily' || r.mode === 'Half hourly';
-let ALL = [], RANGE = 'today', SHOW = 30;
+let ALL = [], RANGE = 'today', SHOW = 30, MODE = 'all';
 const CID = new URLSearchParams(location.search).get('c');
 let JOB = null;
 function readHeaders(text) {
@@ -309,6 +349,15 @@ function renderJob() {
     document.getElementById('cGoalR').textContent = fmt(got) + ' / ' + fmt(JOB.targetAmount) + ' (' + pct + '%)';
     document.getElementById('cFill').style.width = pct + '%';
     document.getElementById('cBar').setAttribute('aria-valuenow', String(pct));
+    const eta = document.getElementById('cEta');
+    const hrs = (Date.now() - JOB.start) / 3600000;
+    if (got >= JOB.targetAmount) { eta.textContent = 'ถึงเป้าแล้ว'; eta.hidden = false; }
+    else if (!JOB.end && got > 0 && hrs >= 0.5) {
+      const rate = got / hrs, left = JOB.targetAmount - got;
+      const at = new Date(Date.now() + left / rate * 3600000);
+      eta.textContent = 'คาดว่าถึงเป้า ~' + thDate(at) + ' · ตามความเร็วตอนนี้ ~' + fmt(rate) + ' ต่อชม.';
+      eta.hidden = false;
+    } else eta.hidden = true;
   }
 }
 
@@ -340,6 +389,7 @@ function setupMascot() {
   setFrames(m, MOODS[O][mood]);
   const baby = document.getElementById('baby');
   if (baby) setFrames(baby, BABY[O]);
+  MASC = { m, baby, mood, setFrames }; DEFAULT_O = O; CUR_O = O;
   const lines = [];
   const pearls = ALL.reduce((a, r) => a + (r.items['Summer Pearls'] || 0), 0);
   const ch = ALL.filter(isChal), chw = ch.filter((r) => r.result === 'win').length;
@@ -372,6 +422,111 @@ function setupMascot() {
     b.textContent = '+' + fmt(last.items['Summer Pearls']) + ' Pearls'; b.style.display = 'block';
     setTimeout(() => { b.style.display = 'none'; }, 6000);
   }
+}
+
+let MASC = null, DEFAULT_O = 'none', CUR_O = 'none', SW = null;
+function outfitFor(key) {
+  if (key === 'all') return DEFAULT_O;
+  if (/summer/i.test(key)) return 'shades';
+  if (key === 'Daily' || key === 'Half hourly') return 'band';
+  return DEFAULT_O;
+}
+function puffAt(target) {
+  const ww = document.getElementById('walkway'); if (!ww || !target) return;
+  const a = ww.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const x = b.left - a.left + b.width / 2, y = b.top - a.top + b.height / 2;
+  for (let i = 0; i < 8; i++) {
+    const p = el('div', 'wpuff'); p.style.left = x + 'px'; p.style.top = y + 'px'; ww.append(p);
+    const t = i / 8 * Math.PI * 2;
+    p.animate([{ opacity: .8, transform: 'translate(0,0) scale(1)' }, { opacity: 0, transform: `translate(${Math.cos(t) * 30}px,${Math.sin(t) * 16}px) scale(.3)` }], { duration: 450, easing: 'ease-out' }).onfinish = () => p.remove();
+  }
+}
+function setOutfit(O, withPuff) {
+  if (!MASC || !MOODS[O] || O === CUR_O) return;
+  const mood = MOODS[O][MASC.mood] ? MASC.mood : 'normal';
+  MASC.setFrames(MASC.m, MOODS[O][mood]);
+  if (MASC.baby) MASC.setFrames(MASC.baby, BABY[O]);
+  CUR_O = O;
+  if (withPuff) puffAt(MASC.m);
+}
+function slideHl(from, btn) {
+  const mf = document.getElementById('mfilter'); if (!btn) return;
+  const hl = el('div', 'mhl'); mf.prepend(hl); mf.classList.add('has-hl');
+  hl.style.height = btn.offsetHeight + 'px';
+  if (from) { hl.style.transition = 'none'; hl.style.width = from.w + 'px'; hl.style.transform = `translateX(${from.x}px)`; void hl.offsetWidth; hl.style.transition = ''; }
+  hl.style.width = btn.offsetWidth + 'px'; hl.style.transform = `translateX(${btn.offsetLeft}px)`;
+  const L = btn.offsetLeft, R = L + btn.offsetWidth;
+  if (L < mf.scrollLeft || R > mf.scrollLeft + mf.clientWidth) mf.scrollTo({ left: Math.max(0, L - 16), behavior: 'smooth' });
+}
+function makeDragger(stage, frames, dir, offset, rope) {
+  const w = +frames[0].match(/width="(\d+)"/)[1], h = +frames[0].match(/height="(\d+)"/)[1];
+  const d = el('div', 'drg');
+  const spr = el('div', 'spr'); spr.style.width = w + 'px'; spr.style.height = h + 'px';
+  const bob = el('div', 'bob'), f1 = el('div', 'f f1'), f2 = el('div', 'f f2');
+  f1.innerHTML = frames[0]; f2.innerHTML = frames[1]; bob.append(f1, f2); spr.append(bob);
+  const lean = el('div', 'lean'); lean.append(spr);
+  const fl = el('div'); fl.style.transform = dir > 0 ? 'scaleX(-1)' : 'none'; fl.append(lean);
+  d.append(fl);
+  d.style.top = (46 - h + 4) + 'px';
+  d.style[dir > 0 ? 'left' : 'right'] = offset + 'px';
+  if (rope) { const r = el('div', 'rope'); r.style.top = (h - 10) + 'px'; r.style[dir > 0 ? 'left' : 'right'] = (w * 0.6) + 'px'; d.append(r); }
+  stage.append(d);
+  return d;
+}
+function switchMode(key) {
+  if (key === MODE) return;
+  if (SW) SW(true);
+  const mf = document.getElementById('mfilter'), rb = document.getElementById('runs'), stage = document.getElementById('runstage');
+  const chips = [...mf.querySelectorAll('.mchip')];
+  const ob = chips.find((b) => b.getAttribute('aria-pressed') === 'true');
+  const oldIdx = chips.indexOf(ob);
+  const from = ob ? { x: ob.offsetLeft, w: ob.offsetWidth } : null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ghost = reduce ? null : rb.cloneNode(true);
+  const oldScroll = rb.scrollTop, oldH = rb.offsetHeight;
+  MODE = key; SHOW = 30; render();
+  const chips2 = [...mf.querySelectorAll('.mchip')];
+  const nb = chips2.find((b) => b.getAttribute('aria-pressed') === 'true');
+  slideHl(from, nb);
+  const O = outfitFor(key);
+  if (!ghost || !MASC) { setOutfit(O, false); return; }
+  const dir = chips2.indexOf(nb) > oldIdx ? 1 : -1;
+  ghost.removeAttribute('id'); ghost.classList.add('ghost'); ghost.style.height = oldH + 'px';
+  stage.append(ghost); ghost.scrollTop = oldScroll;
+  stage.style.minHeight = (oldH + 46) + 'px';
+  const ww = document.getElementById('walkway'); ww.classList.add('away');
+  const rows = [...rb.children].filter((e) => e.matches('.row,.day')).slice(0, 15);
+  rows.forEach((r) => r.classList.add('pre'));
+  const W = stage.clientWidth;
+  const big = makeDragger(stage, MOODS[O].happy, dir, -26, true);
+  const small = makeDragger(stage, BABY[O], dir, 52, false);
+  const D = 650, ease = 'cubic-bezier(.55,0,.35,1)';
+  const inKF = [{ transform: `translateX(${dir * (W + 14)}px)` }, { transform: 'translateX(0)' }];
+  const anims = [
+    ghost.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-dir * (W + 14)}px)` }], { duration: D, easing: ease, fill: 'forwards' }),
+    rb.animate(inKF, { duration: D, easing: ease, fill: 'forwards' }),
+    big.animate(inKF, { duration: D, easing: ease, fill: 'forwards' }),
+    small.animate(inKF, { duration: D, easing: ease, fill: 'forwards' }),
+    big.querySelector('.lean').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(12deg)', offset: .2 }, { transform: 'rotate(12deg)', offset: .8 }, { transform: 'rotate(0)' }], { duration: D }),
+    small.querySelector('.lean').animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-8px)', offset: .25 }, { transform: 'translateY(0)', offset: .5 }, { transform: 'translateY(-8px)', offset: .75 }, { transform: 'translateY(0)' }], { duration: D })
+  ];
+  const done = (fast) => {
+    SW = null;
+    anims.forEach((a) => { a.onfinish = null; a.cancel(); });
+    ghost.remove(); stage.style.minHeight = '';
+    for (const d of [big, small]) {
+      if (fast) d.remove();
+      else d.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-18px)' }], { duration: 260, fill: 'forwards' }).onfinish = () => d.remove();
+    }
+    rows.forEach((r, i) => {
+      r.classList.remove('pre');
+      if (!fast && r.isConnected) { r.style.animationDelay = (i * 45) + 'ms'; r.classList.add('pop'); }
+    });
+    setOutfit(O, !fast);
+    ww.classList.remove('away');
+  };
+  SW = done;
+  anims[1].onfinish = () => { if (SW === done) done(false); };
 }
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -447,8 +602,26 @@ function render() {
     mb.append(row);
   }
 
+  const mf = document.getElementById('mfilter'); mf.replaceChildren();
+  const counts = {}; for (const r of runs) counts[r.mode] = (counts[r.mode] || 0) + 1;
+  const modeKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  if (MODE !== 'all' && !counts[MODE]) MODE = 'all';
+  const chipFor = (key, text, n, wins) => {
+    const bt = el('button', 'mchip'); bt.type = 'button'; bt.setAttribute('aria-pressed', String(MODE === key));
+    bt.append(el('span', null, text), el('span', 'mcount', String(n)));
+    if (wins != null) bt.append(el('span', 'mwin', wins));
+    bt.onclick = () => switchMode(key);
+    return bt;
+  };
+  mf.append(chipFor('all', 'ทั้งหมด', runs.length, null));
+  for (const k of modeKeys) {
+    const rs = runs.filter((r) => r.mode === k);
+    const w = rs.filter((r) => r.result === 'win').length, l = rs.filter((r) => r.result === 'loss').length;
+    const sub = /summer|infinite/i.test(k) ? null : (w + l ? Math.round(w / (w + l) * 100) + '%' : null);
+    mf.append(chipFor(k, TH_MODE[k] || k, rs.length, sub));
+  }
   const rb = document.getElementById('runs'); rb.replaceChildren();
-  const list = runs.slice().reverse();
+  const list = runs.filter((r) => MODE === 'all' || r.mode === MODE).slice().reverse();
   if (!list.length) rb.append(el('p', 'empty', 'ยังไม่มีรอบในช่วงนี้'));
   let lastDay = null;
   for (const r of list.slice(0, SHOW)) {
@@ -489,6 +662,7 @@ document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('cli
   render();
 }));
 
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 const SRC = CID ? (/^[a-z0-9]{6,24}$/.test(CID) ? 'c/' + CID + '.txt' : null) : 'data.txt';
 if (CID) {
   RANGE = 'all';
