@@ -268,7 +268,8 @@ function parseRuns(text) {
   const cleanItem = (s) => s.replace(/\s*\(Limited\)\s*$/, '').trim();
 
   const runs = [];
-  let mainMode = null, mainMap = null, ctx = null, joinFlag = false;
+  let mainMode = null, mainMap = null, ctx = null, joinFlag = false, lastJoin = null;
+  const isChal = (m) => m === 'Daily' || m === 'Half hourly';
   let start = null, map = null, pending = {}, last = null, lastEnd = null, sinceEnd = true;
   let pDrops = {}, pRar = {}, pWeather = null;
   const resetP = () => { pDrops = {}; pRar = {}; pWeather = null; };
@@ -282,22 +283,33 @@ function parseRuns(text) {
     let x;
 
     if ((x = /Starting Mode \d+ \| Gamemode: ([^|]+?) \| Map: ([^|]+?) \|/.exec(msg))) {
-      mainMode = x[1].trim(); mainMap = x[2].trim(); ctx = mainMode;
+      mainMode = x[1].trim(); mainMap = x[2].trim();
+      // Capy can log "Starting Mode" right after joining a challenge; the challenge wins then.
+      if (lastJoin && t - lastJoin.t <= 15000) { ctx = lastJoin.type; continue; }
+      ctx = mainMode;
       start = t; map = null; pending = {}; resetP(); joinFlag = false; sinceEnd = false;
       continue;
     }
     if ((x = /^Joining (Daily|Half Hourly) challenge/.exec(msg))) {
       ctx = x[1] === 'Daily' ? 'Daily' : 'Half hourly';
+      lastJoin = { type: ctx, t };
       joinFlag = true; start = t; map = null; pending = {}; resetP(); sinceEnd = false;
       continue;
     }
     if (/^Joining public server/.test(msg)) {
       if (joinFlag) { joinFlag = false; continue; }
+      // A reconnect in the middle of a run keeps the same run and mode.
+      if (!sinceEnd && start) continue;
       ctx = mainMode; start = t; map = null; pending = {}; resetP(); sinceEnd = false;
       continue;
     }
     if ((x = /Summer Map Detected: (.+)$/.exec(msg))) { map = x[1].trim(); sinceEnd = false; continue; }
-    if ((x = /Map Detected: Loading (.+?)\.txt/.exec(msg))) { map = humanize(x[1]); sinceEnd = false; continue; }
+    if ((x = /Map Detected: Loading (.+?)\.txt/.exec(msg))) {
+      map = humanize(x[1]); sinceEnd = false;
+      // A challenge map file means a challenge run, whatever came before.
+      if (/Challenge$/i.test(x[1]) && !isChal(ctx)) ctx = lastJoin && t - lastJoin.t <= 15 * 60000 ? lastJoin.type : 'Half hourly';
+      continue;
+    }
 
     if ((x = /^(.+?) \+(\d+) \| Session Total/.exec(msg))) {
       const name = cleanItem(x[1]), n = +x[2];
