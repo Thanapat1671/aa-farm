@@ -422,7 +422,10 @@ function renderJob() {
   document.getElementById('cHours').textContent = fmt(mins / 60);
   document.getElementById('cRuns').textContent = fmt(ALL.length);
   if (JOB.targetItem && JOB.targetAmount > 0) {
-    let got = 0; for (const r of ALL) got += r.items[JOB.targetItem] || 0;
+    // "Star Fruit" counts every colour, a portal counts every tier
+    const tgt = JOB.targetItem.toLowerCase().replace(/\s*\[t\d\]\s*$/, '').trim();
+    const hit = (k) => { const n = k.toLowerCase().replace(/\s*\[t\d\]\s*$/, '').trim(); return n === tgt || n.startsWith(tgt + ' ('); };
+    let got = 0; for (const r of ALL) for (const k in r.items) if (hit(k)) got += r.items[k];
     const pct = Math.min(100, Math.round(got / JOB.targetAmount * 100));
     document.getElementById('cGoal').hidden = false;
     document.getElementById('cGoalL').textContent = 'เป้าหมาย ' + JOB.targetItem;
