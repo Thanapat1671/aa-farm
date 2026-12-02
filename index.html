@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>AA Farm Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#F6F7F9;color:#1B1D22;font-family:Inter,'Noto Sans Thai',sans-serif}
@@ -83,6 +83,54 @@ h1{font-size:26px}
 .right .list{max-height:calc(100vh - 80px);overflow-y:auto}
 }
 @media (min-width:1100px){.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---- game theme ---- */
+body{background:#0A0E1A;color:#E8ECF5;font-family:'Noto Sans Thai',Inter,sans-serif;
+ background-image:linear-gradient(rgba(61,217,197,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(61,217,197,.05) 1px,transparent 1px);background-size:32px 32px}
+h1{font-family:'Space Grotesk','Noto Sans Thai',sans-serif;font-size:26px;letter-spacing:.01em}
+h2{color:#9FB0CC;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:10px}
+.sub,.card .l,.item .l,.row .m,.day,.foot,.meta3 span,.cust .lb{color:#8A97B1}
+.shop{color:#3DD9C5}
+.tabs{background:#121829;border:1px solid #232D45}
+.tabs button{color:#8A97B1}
+.tabs button[aria-pressed=true]{background:#1E2840;color:#E8ECF5;box-shadow:inset 0 -2px 0 #3DD9C5}
+.hero{background:#121829;border:1px solid #2A3654;color:#E8ECF5;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;right:-30px;top:-50px;width:140px;height:140px;border-radius:50%;background:rgba(237,147,177,.06)}
+.hero .l{color:#9FB0CC}
+.hero .n{color:#F4C0D1;font-family:'Space Grotesk',sans-serif}
+.card,.item,.list,.cust{background:#121829;border:1px solid #232D45;color:#E8ECF5}
+.card .v,.item .v{font-family:'Space Grotesk','Noto Sans Thai',sans-serif}
+#chal{color:#5DCAA5}
+.row{border-bottom:1px solid #1E2740}
+.modes .mrow{border-bottom:1px solid #1E2740}
+.rare{background:#141A2C;border:1px solid #6B4E1A}
+.rare .row .r{color:#FAC775}
+.pill{background:#2A2112;color:#FAC775;border:1px solid #6B4E1A}
+.chip{background:#1B2338;color:#C9D3E6}
+.chip.hot{background:#2A2112;color:#FAC775}
+.banner{background:#2A2112;color:#FAC775;border-color:#6B4E1A}
+.more{background:#121829;border-color:#2A3654;color:#E8ECF5}
+.avatar{background:#173B36;color:#5DCAA5}
+.status.live{background:#173B36;color:#5DCAA5}
+.status.done{background:#17294A;color:#85B7EB}
+.meta3 div{background:#0E1424;border:1px solid #1E2740}
+.goal .bar{background:#0E1424}
+.goal .fill{background:linear-gradient(90deg,#1D9E75,#3DD9C5)}
+.mtile{width:64px;height:40px;border-radius:8px;display:flex;align-items:flex-end;padding:4px 6px;font-size:10.5px;font-weight:700;color:#fff;flex:none;letter-spacing:.02em}
+#runs .row .ic{display:none}
+
+.walkway{position:relative;height:84px;margin:-6px 0 -4px;overflow:hidden;border-bottom:1px dashed #232D45}
+.mascot{position:absolute;bottom:2px;left:0;width:48px;height:51px;animation:walk 14s linear infinite}
+.mascot .f{position:absolute;inset:0;animation:step .5s steps(1) infinite}
+.mascot .f2{animation-delay:.25s;opacity:0}
+.mascot.hop .body{animation:hop .5s ease-out 3}
+@keyframes walk{0%{transform:translateX(-50px)}50%{transform:translateX(var(--w))}100%{transform:translateX(-50px)}}
+.mascot .flip{animation:flip 14s steps(1) infinite}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+@keyframes step{0%{opacity:1}50%{opacity:0}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+.bubble{position:absolute;bottom:54px;left:50%;transform:translateX(-50%);font-size:11px;background:#121829;border:1px solid #6B4E1A;color:#FAC775;padding:2px 8px;border-radius:8px;white-space:nowrap;display:none}
+@media (prefers-reduced-motion:reduce){.mascot,.mascot .flip{animation:none;left:8px}.mascot .f{animation:none}.mascot .f2{display:none}}
 </style>
 </head>
 <body>
@@ -97,6 +145,7 @@ h1{font-size:26px}
 <div class="meta3"><div><b id="cStart"></b><span>เริ่มฟาร์ม</span></div><div><b id="cHours"></b><span>ชั่วโมงที่ฟาร์ม</span></div><div><b id="cRuns"></b><span>รอบที่จบ</span></div></div>
 <div class="goal" id="cGoal" hidden><div class="gl"><span id="cGoalL"></span><span id="cGoalR"></span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="cBar"><div class="fill" id="cFill"></div></div></div>
 </section>
+<div class="walkway" id="walkway" aria-hidden="true"><div class="mascot" id="mascot"><div class="flip" style="position:absolute;inset:0"><div class="body" style="position:absolute;inset:0"><div class="f f1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 17" shape-rendering="crispEdges" width="48" height="51"><rect x="5" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="6" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="7" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="8" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="9" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="4" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="5" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="6" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="7" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="8" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="9" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="10" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="4" y="2" width="1" height="1" fill="#1D9E75"/><rect x="5" y="2" width="1" height="1" fill="#1D9E75"/><rect x="6" y="2" width="1" height="1" fill="#1D9E75"/><rect x="7" y="2" width="1" height="1" fill="#1D9E75"/><rect x="8" y="2" width="1" height="1" fill="#1D9E75"/><rect x="9" y="2" width="1" height="1" fill="#1D9E75"/><rect x="10" y="2" width="1" height="1" fill="#1D9E75"/><rect x="11" y="2" width="1" height="1" fill="#3DD9C5"/><rect x="12" y="2" width="1" height="1" fill="#3DD9C5"/><rect x="4" y="3" width="1" height="1" fill="#3B2A1E"/><rect x="5" y="3" width="1" height="1" fill="#3B2A1E"/><rect x="6" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="8" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="9" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="10" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="4" y="4" width="1" height="1" fill="#3B2A1E"/><rect x="5" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="6" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="8" y="4" width="1" height="1" fill="#1B1D22"/><rect x="9" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="10" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="4" y="5" width="1" height="1" fill="#3B2A1E"/><rect x="5" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="6" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="8" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="9" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="10" y="5" width="1" height="1" fill="#E2584A"/><rect x="5" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="6" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="8" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="9" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="6" y="7" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="7" width="1" height="1" fill="#F2C9A0"/><rect x="4" y="8" width="1" height="1" fill="#E8733A"/><rect x="5" y="8" width="1" height="1" fill="#E8733A"/><rect x="6" y="8" width="1" height="1" fill="#E8733A"/><rect x="7" y="8" width="1" height="1" fill="#E8733A"/><rect x="8" y="8" width="1" height="1" fill="#E8733A"/><rect x="9" y="8" width="1" height="1" fill="#E8733A"/><rect x="10" y="8" width="1" height="1" fill="#E8733A"/><rect x="3" y="9" width="1" height="1" fill="#E8733A"/><rect x="4" y="9" width="1" height="1" fill="#E8733A"/><rect x="5" y="9" width="1" height="1" fill="#E8733A"/><rect x="6" y="9" width="1" height="1" fill="#E8733A"/><rect x="7" y="9" width="1" height="1" fill="#E8733A"/><rect x="8" y="9" width="1" height="1" fill="#E8733A"/><rect x="9" y="9" width="1" height="1" fill="#E8733A"/><rect x="10" y="9" width="1" height="1" fill="#E8733A"/><rect x="11" y="9" width="1" height="1" fill="#F2C9A0"/><rect x="3" y="10" width="1" height="1" fill="#F2C9A0"/><rect x="4" y="10" width="1" height="1" fill="#E8733A"/><rect x="5" y="10" width="1" height="1" fill="#E8733A"/><rect x="6" y="10" width="1" height="1" fill="#E8733A"/><rect x="7" y="10" width="1" height="1" fill="#E8733A"/><rect x="8" y="10" width="1" height="1" fill="#E8733A"/><rect x="9" y="10" width="1" height="1" fill="#E8733A"/><rect x="10" y="10" width="1" height="1" fill="#E8733A"/><rect x="4" y="11" width="1" height="1" fill="#E8733A"/><rect x="5" y="11" width="1" height="1" fill="#E8733A"/><rect x="6" y="11" width="1" height="1" fill="#E8733A"/><rect x="7" y="11" width="1" height="1" fill="#E8733A"/><rect x="8" y="11" width="1" height="1" fill="#E8733A"/><rect x="9" y="11" width="1" height="1" fill="#E8733A"/><rect x="10" y="11" width="1" height="1" fill="#E8733A"/><rect x="4" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="5" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="6" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="7" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="8" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="9" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="4" y="13" width="1" height="1" fill="#2B3A67"/><rect x="5" y="13" width="1" height="1" fill="#2B3A67"/><rect x="6" y="13" width="1" height="1" fill="#2B3A67"/><rect x="7" y="13" width="1" height="1" fill="#2B3A67"/><rect x="8" y="13" width="1" height="1" fill="#2B3A67"/><rect x="9" y="13" width="1" height="1" fill="#2B3A67"/><rect x="3" y="14" width="1" height="1" fill="#2B3A67"/><rect x="4" y="14" width="1" height="1" fill="#2B3A67"/><rect x="5" y="14" width="1" height="1" fill="#2B3A67"/><rect x="8" y="14" width="1" height="1" fill="#2B3A67"/><rect x="9" y="14" width="1" height="1" fill="#2B3A67"/><rect x="10" y="14" width="1" height="1" fill="#2B3A67"/><rect x="3" y="15" width="1" height="1" fill="#2B3A67"/><rect x="4" y="15" width="1" height="1" fill="#2B3A67"/><rect x="9" y="15" width="1" height="1" fill="#2B3A67"/><rect x="10" y="15" width="1" height="1" fill="#2B3A67"/><rect x="2" y="16" width="1" height="1" fill="#4A2E1A"/><rect x="3" y="16" width="1" height="1" fill="#4A2E1A"/><rect x="4" y="16" width="1" height="1" fill="#4A2E1A"/><rect x="9" y="16" width="1" height="1" fill="#4A2E1A"/><rect x="10" y="16" width="1" height="1" fill="#4A2E1A"/><rect x="11" y="16" width="1" height="1" fill="#4A2E1A"/></svg></div><div class="f f2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 17" shape-rendering="crispEdges" width="48" height="51"><rect x="5" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="6" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="7" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="8" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="9" y="0" width="1" height="1" fill="#3DD9C5"/><rect x="4" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="5" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="6" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="7" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="8" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="9" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="10" y="1" width="1" height="1" fill="#3DD9C5"/><rect x="4" y="2" width="1" height="1" fill="#1D9E75"/><rect x="5" y="2" width="1" height="1" fill="#1D9E75"/><rect x="6" y="2" width="1" height="1" fill="#1D9E75"/><rect x="7" y="2" width="1" height="1" fill="#1D9E75"/><rect x="8" y="2" width="1" height="1" fill="#1D9E75"/><rect x="9" y="2" width="1" height="1" fill="#1D9E75"/><rect x="10" y="2" width="1" height="1" fill="#1D9E75"/><rect x="11" y="2" width="1" height="1" fill="#3DD9C5"/><rect x="12" y="2" width="1" height="1" fill="#3DD9C5"/><rect x="4" y="3" width="1" height="1" fill="#3B2A1E"/><rect x="5" y="3" width="1" height="1" fill="#3B2A1E"/><rect x="6" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="8" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="9" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="10" y="3" width="1" height="1" fill="#F2C9A0"/><rect x="4" y="4" width="1" height="1" fill="#3B2A1E"/><rect x="5" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="6" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="8" y="4" width="1" height="1" fill="#1B1D22"/><rect x="9" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="10" y="4" width="1" height="1" fill="#F2C9A0"/><rect x="4" y="5" width="1" height="1" fill="#3B2A1E"/><rect x="5" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="6" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="8" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="9" y="5" width="1" height="1" fill="#F2C9A0"/><rect x="10" y="5" width="1" height="1" fill="#E2584A"/><rect x="5" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="6" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="8" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="9" y="6" width="1" height="1" fill="#F2C9A0"/><rect x="6" y="7" width="1" height="1" fill="#F2C9A0"/><rect x="7" y="7" width="1" height="1" fill="#F2C9A0"/><rect x="4" y="8" width="1" height="1" fill="#E8733A"/><rect x="5" y="8" width="1" height="1" fill="#E8733A"/><rect x="6" y="8" width="1" height="1" fill="#E8733A"/><rect x="7" y="8" width="1" height="1" fill="#E8733A"/><rect x="8" y="8" width="1" height="1" fill="#E8733A"/><rect x="9" y="8" width="1" height="1" fill="#E8733A"/><rect x="10" y="8" width="1" height="1" fill="#E8733A"/><rect x="3" y="9" width="1" height="1" fill="#E8733A"/><rect x="4" y="9" width="1" height="1" fill="#E8733A"/><rect x="5" y="9" width="1" height="1" fill="#E8733A"/><rect x="6" y="9" width="1" height="1" fill="#E8733A"/><rect x="7" y="9" width="1" height="1" fill="#E8733A"/><rect x="8" y="9" width="1" height="1" fill="#E8733A"/><rect x="9" y="9" width="1" height="1" fill="#E8733A"/><rect x="10" y="9" width="1" height="1" fill="#E8733A"/><rect x="11" y="9" width="1" height="1" fill="#F2C9A0"/><rect x="3" y="10" width="1" height="1" fill="#F2C9A0"/><rect x="4" y="10" width="1" height="1" fill="#E8733A"/><rect x="5" y="10" width="1" height="1" fill="#E8733A"/><rect x="6" y="10" width="1" height="1" fill="#E8733A"/><rect x="7" y="10" width="1" height="1" fill="#E8733A"/><rect x="8" y="10" width="1" height="1" fill="#E8733A"/><rect x="9" y="10" width="1" height="1" fill="#E8733A"/><rect x="10" y="10" width="1" height="1" fill="#E8733A"/><rect x="4" y="11" width="1" height="1" fill="#E8733A"/><rect x="5" y="11" width="1" height="1" fill="#E8733A"/><rect x="6" y="11" width="1" height="1" fill="#E8733A"/><rect x="7" y="11" width="1" height="1" fill="#E8733A"/><rect x="8" y="11" width="1" height="1" fill="#E8733A"/><rect x="9" y="11" width="1" height="1" fill="#E8733A"/><rect x="10" y="11" width="1" height="1" fill="#E8733A"/><rect x="4" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="5" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="6" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="7" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="8" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="9" y="12" width="1" height="1" fill="#7A3E1C"/><rect x="4" y="13" width="1" height="1" fill="#2B3A67"/><rect x="5" y="13" width="1" height="1" fill="#2B3A67"/><rect x="6" y="13" width="1" height="1" fill="#2B3A67"/><rect x="7" y="13" width="1" height="1" fill="#2B3A67"/><rect x="8" y="13" width="1" height="1" fill="#2B3A67"/><rect x="9" y="13" width="1" height="1" fill="#2B3A67"/><rect x="4" y="14" width="1" height="1" fill="#2B3A67"/><rect x="5" y="14" width="1" height="1" fill="#2B3A67"/><rect x="6" y="14" width="1" height="1" fill="#2B3A67"/><rect x="7" y="14" width="1" height="1" fill="#2B3A67"/><rect x="8" y="14" width="1" height="1" fill="#2B3A67"/><rect x="9" y="14" width="1" height="1" fill="#2B3A67"/><rect x="5" y="15" width="1" height="1" fill="#2B3A67"/><rect x="6" y="15" width="1" height="1" fill="#2B3A67"/><rect x="8" y="15" width="1" height="1" fill="#2B3A67"/><rect x="9" y="15" width="1" height="1" fill="#2B3A67"/><rect x="5" y="16" width="1" height="1" fill="#4A2E1A"/><rect x="6" y="16" width="1" height="1" fill="#4A2E1A"/><rect x="8" y="16" width="1" height="1" fill="#4A2E1A"/><rect x="9" y="16" width="1" height="1" fill="#4A2E1A"/><rect x="10" y="16" width="1" height="1" fill="#4A2E1A"/></svg></div></div></div><div class="bubble" id="bubble"></div></div></div>
 <div class="tabs" role="group" aria-label="ช่วงเวลา">
 <button type="button" data-r="today" aria-pressed="true">วันนี้</button>
 <button type="button" data-r="7d" aria-pressed="false">7 วัน</button>
@@ -252,6 +301,23 @@ function inRange(r) {
   if (RANGE === 'today') return dayKey(r.end) === dayKey(now);
   return now - r.end <= 7 * 86400000;
 }
+
+function setupMascot() {
+  const ww = document.getElementById('walkway'), m = document.getElementById('mascot');
+  if (!ww || !m) return;
+  const fit = () => ww.style.setProperty('--w', (ww.clientWidth - 48) + 'px');
+  fit(); window.addEventListener('resize', fit);
+  const last = ALL.length ? ALL[ALL.length - 1] : null;
+  const rareKey = last ? Object.keys(last.items).find(isRare) : null;
+  const b = document.getElementById('bubble');
+  if (rareKey && Date.now() - last.end < 3 * 3600000) {
+    b.textContent = 'ได้ ' + label(rareKey) + '!'; b.style.display = 'block'; m.classList.add('hop');
+  } else if (last && /summer/i.test(last.mode) && last.items['Summer Pearls']) {
+    b.textContent = '+' + fmt(last.items['Summer Pearls']) + ' Pearls'; b.style.display = 'block';
+    setTimeout(() => { b.style.display = 'none'; }, 6000);
+  }
+}
+
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
 function render() {
@@ -321,7 +387,7 @@ function render() {
   for (const k of mk) {
     const b = by[k], row = el('div', 'mrow');
     const right = /summer/i.test(k) && b.p ? b.n + ' รอบ · ' + fmt(b.p / b.n) + ' Pearls/รอบ' : 'ชนะ ' + b.w + ' / ' + b.n;
-    row.append(el('span', null, TH_MODE[k] || k), el('span', 'm', right)); row.lastChild.style.color = '#5B6070';
+    row.append(el('span', null, TH_MODE[k] || k), el('span', 'm', right)); row.lastChild.style.color = '#8A97B1';
     mb.append(row);
   }
 
@@ -333,6 +399,9 @@ function render() {
     const dk = dayKey(r.end);
     if (RANGE !== 'today' && dk !== lastDay) { rb.append(el('div', 'day', r.end.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' }))); lastDay = dk; }
     const row = el('div', 'row'), ic = el('span', 'ic');
+    const tile = el('span', 'mtile', /summer/i.test(r.mode) ? 'SUMMER' : r.mode === 'Daily' ? 'DAILY' : isChal(r) ? 'CHALL.' : r.mode.toUpperCase().slice(0, 8));
+    tile.style.background = /summer/i.test(r.mode) ? '#993C1D' : isChal(r) ? '#185FA5' : '#534AB7';
+    row.append(tile);
     const main = Object.keys(r.items).find((k) => !isRare(k)) || Object.keys(r.items)[0];
     if (main) ic.innerHTML = icon(main);
     else { const d = el('span', 'dot'); d.style.background = r.result === 'win' ? '#1D9E75' : r.result === 'loss' ? '#E24B4A' : '#B4B2A9'; ic.append(d); }
@@ -345,10 +414,10 @@ function render() {
       mid.append(cs);
     }
     let txt, col;
-    if (main) { txt = '+' + fmt(r.items[main]); col = '#993C1D'; }
-    else if (r.result === 'win') { txt = 'ชนะ'; col = '#0F6E56'; }
-    else if (r.result === 'loss') { txt = 'แพ้'; col = '#A32D2D'; }
-    else { txt = 'จบรอบ'; col = '#5B6070'; }
+    if (main) { txt = '+' + fmt(r.items[main]); col = '#F4C0D1'; }
+    else if (r.result === 'win') { txt = 'ชนะ'; col = '#5DCAA5'; }
+    else if (r.result === 'loss') { txt = 'แพ้'; col = '#F09595'; }
+    else { txt = 'จบรอบ'; col = '#B4B2A9'; }
     const rt = el('span', 'r', txt); rt.style.color = col;
     row.append(ic, mid, rt); rb.append(row);
   }
@@ -396,6 +465,7 @@ if (CID) {
       (up ? 'อัพเดตล่าสุด ' + up[2].slice(0, 5) + ' (' + up[1].slice(5).split('-').reverse().join('/') + ')' : 'อัพเดตทุกครั้งที่จบด่าน') +
       (last ? ' · รอบล่าสุดจบ ' + hm(last) : '');
     render();
+    setupMascot();
   })
   .catch(() => {
     document.getElementById('updated').textContent = CID ? 'ไม่พบรายงานนี้ ตรวจลิงก์อีกครั้ง หรือรอสักครู่แล้วรีเฟรช' : 'ยังโหลดข้อมูลไม่ได้ ลองรีเฟรชอีกครั้ง';
