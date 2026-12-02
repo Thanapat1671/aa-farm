@@ -270,6 +270,8 @@ function parseRuns(text) {
   const runs = [];
   let mainMode = null, mainMap = null, ctx = null, joinFlag = false;
   let start = null, map = null, pending = {}, last = null, lastEnd = null, sinceEnd = true;
+  let pDrops = {}, pRar = {}, pWeather = null;
+  const resetP = () => { pDrops = {}; pRar = {}; pWeather = null; };
 
   const lines = text.split(/\r?\n/);
   for (const raw of lines) {
@@ -281,17 +283,17 @@ function parseRuns(text) {
 
     if ((x = /Starting Mode \d+ \| Gamemode: ([^|]+?) \| Map: ([^|]+?) \|/.exec(msg))) {
       mainMode = x[1].trim(); mainMap = x[2].trim(); ctx = mainMode;
-      start = t; map = null; pending = {}; joinFlag = false; sinceEnd = false;
+      start = t; map = null; pending = {}; resetP(); joinFlag = false; sinceEnd = false;
       continue;
     }
     if ((x = /^Joining (Daily|Half Hourly) challenge/.exec(msg))) {
       ctx = x[1] === 'Daily' ? 'Daily' : 'Half hourly';
-      joinFlag = true; start = t; map = null; pending = {}; sinceEnd = false;
+      joinFlag = true; start = t; map = null; pending = {}; resetP(); sinceEnd = false;
       continue;
     }
     if (/^Joining public server/.test(msg)) {
       if (joinFlag) { joinFlag = false; continue; }
-      ctx = mainMode; start = t; map = null; pending = {}; sinceEnd = false;
+      ctx = mainMode; start = t; map = null; pending = {}; resetP(); sinceEnd = false;
       continue;
     }
     if ((x = /Summer Map Detected: (.+)$/.exec(msg))) { map = x[1].trim(); sinceEnd = false; continue; }
@@ -304,12 +306,20 @@ function parseRuns(text) {
       else pending[name] = (pending[name] || 0) + n;
       continue;
     }
-    if ((x = /^Drop: (.+?) x([\d,]+)$/.exec(msg))) {
+    if ((x = /^Drop: (.+?) x([\d,]+)(?: \[(\w+)\])?$/.exec(msg))) {
+      // Read from the screen by watcher.py. A popup shortly after a run ended belongs to that run;
+      // otherwise it belongs to the run being played now.
       const name = cleanItem(x[1]), n = +x[2].replace(/,/g, '');
-      if (last && t - lastEnd <= 120000) {
-        last.drops = last.drops || {};
-        last.drops[name] = (last.drops[name] || 0) + n;
-      }
+      const toLast = last && sinceEnd && t - lastEnd <= 180000;
+      const D = toLast ? (last.drops = last.drops || {}) : pDrops;
+      const RR = toLast ? (last.rar = last.rar || {}) : pRar;
+      D[name] = (D[name] || 0) + n;
+      if (x[3]) RR[name] = x[3];
+      continue;
+    }
+    if ((x = /^Weather: (.+)$/.exec(msg))) {
+      if (last && sinceEnd && t - lastEnd <= 120000) last.weather = x[1].trim();
+      else pWeather = x[1].trim();
       continue;
     }
     if ((x = /^(Victory|Defeat) \|/.exec(msg))) {
@@ -319,16 +329,18 @@ function parseRuns(text) {
       const result = x[1] === 'Victory' ? 'win' : (endless ? 'end' : 'loss');
       last = {
         end: t, start: s, mins: Math.max(0, Math.round((t - s) / 60000)),
-        mode, map: map || (mode === mainMode ? mainMap : null) || '', result, items: pending
+        mode, map: map || (mode === mainMode ? mainMap : null) || '', result, items: pending,
+        drops: Object.keys(pDrops).length ? pDrops : undefined, rar: pRar, weather: pWeather || undefined
       };
       runs.push(last);
-      pending = {}; lastEnd = t; start = t; sinceEnd = true;
+      pending = {}; resetP(); lastEnd = t; start = t; sinceEnd = true;
       continue;
     }
   }
   for (const r of runs) {
     if (!r.drops) continue;
-    for (const k in r.drops) if (!(k in r.items)) r.items[k] = r.drops[k];
+    // Capy sometimes logs +1 for a stack (e.g. x10), so keep the larger of the two counts.
+    for (const k in r.drops) r.items[k] = Math.max(r.items[k] || 0, r.drops[k]);
   }
   return runs;
 }
@@ -341,8 +353,38 @@ const hm = (d) => pad(d.getHours()) + ':' + pad(d.getMinutes());
 const dayKey = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const icon = (name) => iconFor(name);
 const isUnit = (k) => /^Unit: /.test(k);
-const isRare = (k) => isUnit(k) || /portal|perfect stat cube|stat cube|trait crystal|relic/i.test(k);
-const iconFor = (k) => ICONS[k] || (isUnit(k) ? ICONS._unit : /portal/i.test(k) ? ICONS._portalgeneric : ICONS._default);
+let RARITY = {};
+const isRare = (k) => isUnit(k) || /^(Legendary|Mythic|Secret|Exclusive)$/.test(RARITY[k] || '') || /portal|perfect stat cube|stat cube|trait crystal|relic/i.test(k);
+// Simple drawn icons for items we have no picture of yet (colour taken from the name).
+const STAR_COL = { red: '#E24B4A', blue: '#378ADD', green: '#3DD9A0', yellow: '#F5C542', purple: '#9B6BF2', pink: '#F28CC0', orange: '#F2994A', white: '#E8ECF5', black: '#4A4F60', gold: '#F5C542', cyan: '#5CE1E6' };
+const svgStar = (c) => {
+  const fill = c === 'rainbow' ? 'url(#rb)' : (STAR_COL[c] || '#F5C542');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F28CC0"/><stop offset=".35" stop-color="#F5C542"/><stop offset=".65" stop-color="#3DD9A0"/><stop offset="1" stop-color="#378ADD"/></linearGradient></defs>'
+    + '<path d="M32 4l8 18 19 2-14 13 4 19-17-10-17 10 4-19L5 24l19-2z" fill="' + fill + '" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
+    + '<path d="M26 30c2-4 9-4 10 1 1 4-4 6-6 3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>'
+    + '<path d="M32 2c0 6 8 6 10 2" fill="none" stroke="#3DD9A0" stroke-width="4" stroke-linecap="round"/></svg>';
+};
+const svgCube = (perfect) => {
+  const a = perfect ? '#F5C542' : '#7F8BFF', b = perfect ? '#D4A12A' : '#5A64D6', c = perfect ? '#FFE08A' : '#A7AFFF';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 6l24 13-24 13L8 19z" fill="' + c + '"/><path d="M8 19l24 13v26L8 45z" fill="' + a + '"/><path d="M56 19L32 32v26l24-13z" fill="' + b + '"/>'
+    + '<path d="M32 6l24 13v26L32 58 8 45V19z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>' + (perfect ? '<path d="M44 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>' : '') + '</svg>';
+};
+const svgPortal = (col) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="' + col + '" fill-opacity=".25" stroke="' + col + '" stroke-width="5"/>'
+  + '<path d="M32 18a14 14 0 1 1-13 9M32 26a6 6 0 1 1-5 4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>';
+const PORTAL_COL = [[/sky/i, '#7EC8F2'], [/explosion|fire|flame|demon/i, '#E24B4A'], [/summer|beach|sea/i, '#F2994A'], [/curse|shadow|dark/i, '#9B6BF2']];
+const iconFor = (k) => {
+  if (ICONS[k]) return ICONS[k];
+  const base = k.replace(/\s*\[T\d\]\s*$/, '');
+  if (ICONS[base]) return ICONS[base];
+  let m;
+  if ((m = /^Star Fruit \((\w+)\)/i.exec(k))) return svgStar(m[1].toLowerCase());
+  if (/perfect stat cube/i.test(k)) return svgCube(true);
+  if (/stat cube/i.test(k)) return svgCube(false);
+  if (isUnit(k)) return ICONS._unit;
+  if (/talisman/i.test(k)) return ICONS._talisman;
+  if (/portal/i.test(k)) { const p = PORTAL_COL.find(([re]) => re.test(k)); return p ? svgPortal(p[1]) : ICONS._portalgeneric; }
+  return ICONS._default;
+};
 const label = (k) => k.replace(/^Unit: /, '');
 const isChal = (r) => r.mode === 'Daily' || r.mode === 'Half hourly';
 const FIRST = () => (window.innerWidth < 760 ? 10 : 30);
@@ -745,7 +787,7 @@ function render() {
     if (main) ic.innerHTML = icon(main);
     else { const d = el('span', 'dot'); d.style.background = r.result === 'win' ? '#1D9E75' : r.result === 'loss' ? '#E24B4A' : '#B4B2A9'; ic.append(d); }
     const mid = el('div', 'mid');
-    mid.append(el('span', 't', r.map || (TH_MODE[r.mode] || r.mode)), el('span', 'm', hm(r.end) + ' · ' + (TH_MODE[r.mode] || r.mode) + ' · ' + r.mins + ' นาที'));
+    mid.append(el('span', 't', r.map || (TH_MODE[r.mode] || r.mode)), el('span', 'm', hm(r.end) + ' · ' + (TH_MODE[r.mode] || r.mode) + ' · ' + r.mins + ' นาที' + (r.weather ? ' · ' + r.weather : '')));
     const ks = Object.keys(r.items);
     if (ks.length > 1 || ks.some(isRare)) {
       const cs = el('div', 'chips');
@@ -786,6 +828,7 @@ if (CID) {
   .then((text) => {
     const h = readHeaders(text);
     ALL = parseRuns(text);
+    RARITY = {}; for (const r of ALL) for (const k in (r.rar || {})) RARITY[k] = r.rar[k];
     if (h.shop) document.getElementById('shop').textContent = h.shop;
     if (CID) {
       JOB = {
