@@ -1,4 +1,4 @@
-#updated 2026-12-03 18:15:11
+#updated 2026-12-03 18:25:12
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -213,3 +213,5 @@
 2026-12-03 18:02:30  Drop: Shibuya Portal x1
 2026-12-03 18:05:26  Defeat | Retrying this stage
 2026-12-03 18:05:29  Drop: Curse Talisman II x1
+2026-12-03 18:17:29  Defeat | Retrying this stage
+2026-12-03 18:17:33  Drop: Curse Talisman II x2
