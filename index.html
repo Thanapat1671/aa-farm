@@ -311,6 +311,14 @@ function parseRuns(text) {
       continue;
     }
 
+    if ((x = /^[A-Za-z ]+ Reward: (.+?) \(x([\d,]+)\)/.exec(msg))) {
+      // e.g. "Misty Tower Reward: Dawn Coin (x100)" (Capy reads these itself, sometimes with typos)
+      let name = cleanItem(x[1]); const n = +x[2].replace(/,/g, '');
+      if (/^daw[nh] coins?$/i.test(name)) name = 'Dawn Coins';
+      const D = last && sinceEnd && t - lastEnd <= 180000 ? (last.drops = last.drops || {}) : pDrops;
+      D[name] = (D[name] || 0) + n;
+      continue;
+    }
     if ((x = /^(.+?) \+(\d+) \| Session Total/.exec(msg))) {
       const name = cleanItem(x[1]), n = +x[2];
       // Items logged just after a run ended belong to that run.
@@ -680,6 +688,12 @@ function renderStatus() {
   st.className = 'stat ' + cls; st.replaceChildren(el('span', 'd'), el('span', 'tx', txt)); st.hidden = false;
 }
 
+function shortMode(m) {
+  const S = [[/tower/i, 'TOWER'], [/dungeon/i, 'DUNGEON'], [/mansion/i, 'MANSION'], [/raid/i, 'RAID'], [/story/i, 'STORY'], [/infinite/i, 'INFINITE'], [/portal/i, 'PORTAL'], [/legend/i, 'LEGEND'], [/village/i, 'VILLAGE']];
+  const f = S.find(([re]) => re.test(m));
+  return f ? f[1] : m.toUpperCase().slice(0, 8);
+}
+
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
 function render() {
@@ -795,7 +809,7 @@ function render() {
     const dk = dayKey(r.end);
     if (RANGE !== 'today' && dk !== lastDay) { rb.append(el('div', 'day', r.end.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' }))); lastDay = dk; }
     const row = el('div', 'row'), ic = el('span', 'ic');
-    const tile = el('span', 'mtile', /summer/i.test(r.mode) ? 'SUMMER' : r.mode === 'Daily' ? 'DAILY' : isChal(r) ? 'CHALL.' : r.mode.toUpperCase().slice(0, 8));
+    const tile = el('span', 'mtile', /summer/i.test(r.mode) ? 'SUMMER' : r.mode === 'Daily' ? 'DAILY' : isChal(r) ? 'CHALL.' : shortMode(r.mode));
     tile.style.background = /summer/i.test(r.mode) ? '#993C1D' : isChal(r) ? '#185FA5' : '#534AB7';
     row.append(tile);
     const main = Object.keys(r.items).find((k) => !isRare(k)) || Object.keys(r.items)[0];
