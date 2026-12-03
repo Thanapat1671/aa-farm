@@ -1,4 +1,4 @@
-#updated 2026-12-03 20:58:19
+#updated 2026-12-03 21:08:19
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -253,3 +253,7 @@
 2026-12-03 20:45:05  Drop: Curse Talisman II x6
 2026-12-03 20:51:28  Defeat | Retrying this stage
 2026-12-03 20:51:31  Drop: Curse Talisman II x2
+2026-12-03 21:01:15  Defeat | Retrying this stage
+2026-12-03 21:01:19  Drop: Curse Talisman II x2
+2026-12-03 21:07:42  Defeat | Retrying this stage
+2026-12-03 21:07:45  Drop: Curse Talisman II x2
