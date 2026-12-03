@@ -1,4 +1,4 @@
-#updated 2026-12-03 17:04:03
+#updated 2026-12-03 17:20:05
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -198,7 +198,9 @@
 2026-12-03 14:48:30  Drop: Shibuya Portal x22 [Mythic]
 2026-12-03 16:23:05  Starting Mode 1 | Gamemode: Infinite | Map: Shibuya District | Act: Infinite | Runs: 9999 runs
 2026-12-03 16:23:06  Joining public server
-2026-12-03 16:23:50  Drop: Tinite Record x1
 2026-12-03 16:56:43  Joining public server
 2026-12-03 16:56:43  Starting Mode 1 | Gamemode: Infinite | Map: Shibuya District | Act: Infinite | Runs: 9999 runs
-2026-12-03 16:57:26  Drop: Tinite Record x1
+2026-12-03 17:05:14  Defeat | Retrying this stage
+2026-12-03 17:05:17  Drop: Curse Talisman II x2 [Common]
+2026-12-03 17:17:55  Defeat | Retrying this stage
+2026-12-03 17:17:59  Drop: Curse Talisman II x4
