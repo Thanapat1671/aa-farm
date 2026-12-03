@@ -263,12 +263,12 @@ const ICONS = {"Summer Pearls": "<img src=\"data:image/png;base64,iVBORw0KGgoAAA
 // Line format: "YYYY-MM-DD HH:MM:SS  message"
 function parseRuns(text) {
   const LINE = /^(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2}):(\d{2})  (.*)$/;
-  const SUFFIX = /(Challenge|Mansion|Story|Infinite|Portals?|Raid|Legend|Act\d*)$/;
+  const SUFFIX = /(Challenge|Mansion|Story|Infinite|Portals?|Raids?|Legend|Dungeons|Summer|Act\d*)$/;
   const humanize = (s) => s.replace(SUFFIX, '').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
   const cleanItem = (s) => s.replace(/\s*\(Limited\)\s*$/, '').trim();
 
   const runs = [];
-  let mainMode = null, mainMap = null, ctx = null, joinFlag = false, lastJoin = null;
+  let mainMode = null, mainMap = null, mainAct = null, ctx = null, joinFlag = false, lastJoin = null;
   const isChal = (m) => m === 'Daily' || m === 'Half hourly';
   let start = null, map = null, pending = {}, last = null, lastEnd = null, sinceEnd = true;
   let pDrops = {}, pRar = {}, pWeather = null;
@@ -282,7 +282,8 @@ function parseRuns(text) {
     const t = new Date(`${d}T${hh}:${mm}:${ss}`);
     let x;
 
-    if ((x = /Starting Mode \d+ \| Gamemode: ([^|]+?) \| Map: ([^|]+?) \|/.exec(msg))) {
+    if ((x = /Starting Mode \d+ \| Gamemode: ([^|]+?) \| Map: ([^|]+?) \|(?: Act ([^|]+?) \|)?/.exec(msg))) {
+      mainAct = x[3] ? x[3].trim() : null;
       mainMode = x[1].trim(); mainMap = x[2].trim();
       // Capy can log "Starting Mode" right after joining a challenge; the challenge wins then.
       if (lastJoin && t - lastJoin.t <= 15000) { ctx = lastJoin.type; continue; }
@@ -349,7 +350,7 @@ function parseRuns(text) {
       const result = x[1] === 'Victory' ? 'win' : (endless ? 'end' : 'loss');
       last = {
         end: t, start: s, mins: Math.max(0, Math.round((t - s) / 60000)),
-        mode, map: map || (mode === mainMode ? mainMap : null) || '', result, items: pending,
+        mode, map: map || (mode === mainMode ? mainMap : null) || '', act: mode === mainMode && !/summer/i.test(mode) ? mainAct : null, result, items: pending,
         drops: Object.keys(pDrops).length ? pDrops : undefined, rar: pRar, weather: pWeather || undefined
       };
       runs.push(last);
@@ -366,7 +367,7 @@ function parseRuns(text) {
 }
 if (typeof module !== 'undefined') module.exports = { parseRuns };
 
-const TH_MODE = { 'Half hourly': 'ชาเล้นครึ่งชม.', 'Daily': 'Daily challenge', 'Summer': 'ซัมเมอร์' };
+const TH_MODE = { 'Half hourly': 'ชาเล้นครึ่งชม.', 'Daily': 'Daily challenge', 'Summer': 'ซัมเมอร์', 'Legend Stages': 'ด่านเลเจ้น', 'Legend Stage': 'ด่านเลเจ้น', 'Raids': 'เรด', 'Raid': 'เรด', 'Story': 'สตอรี่', 'Dungeons': 'ดันเจี้ยน', 'Portals': 'ประตู', 'Infinite': 'Infinite' };
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const pad = (n) => String(n).padStart(2, '0');
 const hm = (d) => pad(d.getHours()) + ':' + pad(d.getMinutes());
@@ -586,7 +587,7 @@ function switchMode(key) {
   stage.append(ghost); ghost.scrollTop = oldScroll;
   stage.style.minHeight = (oldH + 46) + 'px';
   const ww = document.getElementById('walkway'); ww.classList.add('away');
-  const rows = [...rb.children].filter((e) => e.matches('.row,.day')).slice(0, 15);
+  const rows = [...rb.children].filter((e) => e.matches('.row,.day,.gap')).slice(0, 15);
   rows.forEach((r) => r.classList.add('pre'));
   const W = stage.clientWidth;
   const big = makeDragger(stage, MOODS[O].happy, dir, -26, true);
@@ -810,13 +811,13 @@ function render() {
     if (RANGE !== 'today' && dk !== lastDay) { rb.append(el('div', 'day', r.end.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' }))); lastDay = dk; }
     const row = el('div', 'row'), ic = el('span', 'ic');
     const tile = el('span', 'mtile', /summer/i.test(r.mode) ? 'SUMMER' : r.mode === 'Daily' ? 'DAILY' : isChal(r) ? 'CHALL.' : shortMode(r.mode));
-    tile.style.background = /summer/i.test(r.mode) ? '#993C1D' : isChal(r) ? '#185FA5' : '#534AB7';
+    tile.style.background = /summer/i.test(r.mode) ? '#993C1D' : isChal(r) ? '#185FA5' : /legend/i.test(r.mode) ? '#8A6416' : /raid/i.test(r.mode) ? '#A32D2D' : '#534AB7';
     row.append(tile);
     const main = Object.keys(r.items).find((k) => !isRare(k)) || Object.keys(r.items)[0];
     if (main) ic.innerHTML = icon(main);
     else { const d = el('span', 'dot'); d.style.background = r.result === 'win' ? '#1D9E75' : r.result === 'loss' ? '#E24B4A' : '#B4B2A9'; ic.append(d); }
     const mid = el('div', 'mid');
-    mid.append(el('span', 't', r.map || (TH_MODE[r.mode] || r.mode)), el('span', 'm', hm(r.end) + ' · ' + (TH_MODE[r.mode] || r.mode) + ' · ' + r.mins + ' นาที' + (r.weather ? ' · ' + r.weather : '')));
+    mid.append(el('span', 't', r.map || (TH_MODE[r.mode] || r.mode)), el('span', 'm', hm(r.end) + ' · ' + (TH_MODE[r.mode] || r.mode) + (r.act ? ' · Act ' + r.act : '') + ' · ' + r.mins + ' นาที' + (r.weather ? ' · ' + r.weather : '')));
     const ks = Object.keys(r.items);
     if (ks.length > 1 || ks.some(isRare)) {
       const cs = el('div', 'chips');
