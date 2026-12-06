@@ -1,4 +1,4 @@
-#updated 2026-12-06 09:02:29
+#updated 2026-12-06 09:32:30
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -638,3 +638,14 @@
 2026-12-06 09:00:49  Dawn Coins +2080 | Session Total: 16582
 2026-12-06 09:00:52  Victory | Collecting rewards
 2026-12-06 09:00:57  Drop: Relic Shard x1 [Mythic]
+2026-12-06 09:07:52  Dawn Coins +112 | Session Total: 16694
+2026-12-06 09:07:55  Victory | Collecting rewards
+2026-12-06 09:14:06  Dawn Coins +112 | Session Total: 16806
+2026-12-06 09:14:06  Scarlet Ore +66 | Session Total: 1452
+2026-12-06 09:14:09  Victory | Collecting rewards
+2026-12-06 09:20:45  Dawn Coins +112 | Session Total: 16918
+2026-12-06 09:20:45  Scarlet Ore +66 | Session Total: 1518
+2026-12-06 09:20:48  Victory | Collecting rewards
+2026-12-06 09:26:47  Dawn Coins +112 | Session Total: 17030
+2026-12-06 09:26:47  Scarlet Ore +66 | Session Total: 1584
+2026-12-06 09:26:50  Victory | Collecting rewards
