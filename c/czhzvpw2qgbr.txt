@@ -1,4 +1,4 @@
-#updated 2026-12-07 03:13:54
+#updated 2026-12-07 03:24:19
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -777,3 +777,4 @@
 2026-12-07 03:12:29  Drop: Star Remnant (Limited) x5 [Mythic]
 2026-12-07 03:12:35  Drop: Summer Charm x1 [Legendary]
 2026-12-07 03:13:29  Summer Map Detected: Haunted Mansion
+2026-12-07 03:22:48  Drop: Sky Portal x1
