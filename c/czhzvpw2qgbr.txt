@@ -1,4 +1,4 @@
-#updated 2026-12-06 14:14:04
+#updated 2026-12-06 14:24:05
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -756,3 +756,6 @@
 2026-12-06 14:11:24  Dawn Coins +324 | Session Total: 32930
 2026-12-06 14:11:27  Defeat | Retrying this stage
 2026-12-06 14:12:33  Drop: Star Remnant (Limited) x75
+2026-12-06 14:16:51  Drop: Kolo x1 [Rare]
+2026-12-06 14:18:30  Drop: Spirit Reaper x1 [Epic]
+2026-12-06 14:19:55  Drop: Kolo x1 [Rare]
