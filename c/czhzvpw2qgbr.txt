@@ -1,4 +1,4 @@
-#updated 2026-12-08 05:56:25
+#updated 2026-12-08 06:26:25
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -1053,3 +1053,9 @@
 2026-12-08 05:54:45  Victory | Collecting rewards
 2026-12-08 05:54:53  Drop: Rare Chest (Dungeon) x1 [Legendary]
 2026-12-08 05:55:03  Dungeon Map Detected [Ruined City]
+2026-12-08 06:01:23  Victory | Collecting rewards
+2026-12-08 06:01:39  Dungeon Map Detected [Spirit Town]
+2026-12-08 06:07:25  Victory | Collecting rewards
+2026-12-08 06:08:04  Dungeon Map Detected [Spirit World]
+2026-12-08 06:19:50  Joining public server
+2026-12-08 06:20:29  Dungeon Map Detected [Spirit World]
