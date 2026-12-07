@@ -1,4 +1,4 @@
-#updated 2026-12-08 01:43:03
+#updated 2026-12-08 02:05:07
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -935,3 +935,11 @@
 2026-12-08 01:30:30  Joining public server
 2026-12-08 01:31:04  Dungeon Map Detected [Sky Island]
 2026-12-08 01:42:47  Victory | Collecting rewards
+2026-12-08 01:43:04  Dungeon Map Detected [Magic Town]
+2026-12-08 01:49:25  Victory | Collecting rewards
+2026-12-08 01:49:57  Dungeon Map Detected [Future City]
+2026-12-08 01:56:20  Victory | Collecting rewards
+2026-12-08 01:56:42  Dungeon Map Detected [Ruined City]
+2026-12-08 02:03:26  Victory | Collecting rewards
+2026-12-08 02:03:35  Drop: Money (Dungeon) x296 [Common]
+2026-12-08 02:03:47  Dungeon Map Detected [Assassin Park]
