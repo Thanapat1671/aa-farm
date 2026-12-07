@@ -1,4 +1,4 @@
-#updated 2026-12-08 05:09:30
+#updated 2026-12-08 05:39:31
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -1038,3 +1038,11 @@
 2026-12-08 05:03:44  Victory | Collecting rewards
 2026-12-08 05:03:49  Drop: Money (Dungeon) x52 [Common]
 2026-12-08 05:04:02  Dungeon Map Detected [Hellish City]
+2026-12-08 05:09:56  Victory | Collecting rewards
+2026-12-08 05:10:16  Dungeon Map Detected [Ruined City]
+2026-12-08 05:16:29  Victory | Collecting rewards
+2026-12-08 05:16:50  Dungeon Map Detected [Magic Hills]
+2026-12-08 05:24:13  Victory | Collecting rewards
+2026-12-08 05:24:38  Dungeon Map Detected [Dungeon Throne]
+2026-12-08 05:32:51  Victory | Collecting rewards
+2026-12-08 05:33:30  Dungeon Map Detected [Hellish City]
