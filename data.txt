@@ -1,4 +1,4 @@
-#updated 2026-12-08 03:55:52
+#updated 2026-12-08 04:17:33
 #shop Aotma
 2026-12-01 17:49:26  Joining Daily challenge
 2026-12-01 17:49:26  Joining public server
@@ -1312,3 +1312,12 @@
 2026-12-08 03:50:46  Victory | Collecting rewards
 2026-12-08 03:50:51  Drop: Money (Dungeon) x48 [Common]
 2026-12-08 03:50:59  Dungeon Map Detected [Otherworldly Plane]
+2026-12-08 03:58:59  Victory | Collecting rewards
+2026-12-08 03:59:13  Dungeon Map Detected [Navy Bay]
+2026-12-08 04:04:23  Victory | Collecting rewards
+2026-12-08 04:04:39  Dungeon Map Detected [Haunted Academy]
+2026-12-08 04:10:00  Victory | Collecting rewards
+2026-12-08 04:10:23  Dungeon Map Detected [Haunted Mansion]
+2026-12-08 04:15:48  Victory | Collecting rewards
+2026-12-08 04:16:01  Drop: Money (Dungeon) x244 [Common]
+2026-12-08 04:16:26  Dungeon Map Detected [Ant Kingdom]
