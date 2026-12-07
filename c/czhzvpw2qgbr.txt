@@ -1,4 +1,4 @@
-#updated 2026-12-08 04:59:29
+#updated 2026-12-08 05:09:30
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -1034,3 +1034,7 @@
 2026-12-08 04:58:38  Drop: Gems x450 [Common]
 2026-12-08 04:58:41  Gems +450 | Session Total: 1800
 2026-12-08 04:59:01  Joining public server
+2026-12-08 04:59:39  Dungeon Map Detected [Walled City]
+2026-12-08 05:03:44  Victory | Collecting rewards
+2026-12-08 05:03:49  Drop: Money (Dungeon) x52 [Common]
+2026-12-08 05:04:02  Dungeon Map Detected [Hellish City]
