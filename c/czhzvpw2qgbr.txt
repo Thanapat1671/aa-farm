@@ -1,4 +1,4 @@
-#updated 2026-12-08 01:02:34
+#updated 2026-12-08 01:12:34
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -927,3 +927,6 @@
 2026-12-08 01:00:53  Victory | Collecting rewards
 2026-12-08 01:01:02  Drop: Rare Chest (Dungeon) x1 [Legendary]
 2026-12-08 01:01:20  Dungeon Map Detected [Snowy Kingdom]
+2026-12-08 01:08:01  Victory | Collecting rewards
+2026-12-08 01:08:06  Drop: Money (Dungeon) x54 [Common]
+2026-12-08 01:08:28  Dungeon Map Detected [Magic Town]
