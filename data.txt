@@ -1,4 +1,4 @@
-#updated 2026-12-08 02:43:03
+#updated 2026-12-08 02:45:50
 #shop Aotma
 2026-12-01 17:49:26  Joining Daily challenge
 2026-12-01 17:49:26  Joining public server
@@ -1259,3 +1259,32 @@
 2026-12-08 02:25:10  Dungeon Map Detected [Strange Town]
 2026-12-08 02:31:56  Victory | Collecting rewards
 2026-12-08 02:32:35  Dungeon Map Detected [Otherworldly Plane]
+2026-12-08 02:44:03  Victory | Collecting rewards
+2026-12-08 02:44:15  Cursed Token +1 | Session Total: 1
+2026-12-08 02:44:18  Drop: Gems x150
+2026-12-08 02:44:19  Gems +150 | Session Total: 150
+2026-12-08 02:44:26  Drop: Star Remnant (Limited) x2
+2026-12-08 02:44:26  Star Remnant (Limited) +2 | Session Total: 2
+2026-12-08 02:44:29  Gems +150 | Session Total: 300
+2026-12-08 02:44:30  Drop: Gems x150 [Common]
+2026-12-08 02:44:37  Drop: Stat Cube x1
+2026-12-08 02:44:37  Stat Cube +1 | Session Total: 1
+2026-12-08 02:44:40  Drop: Star Remnant (Limited) x2
+2026-12-08 02:44:46  Drop: Gems x150 [Common]
+2026-12-08 02:44:46  Gems +150 | Session Total: 450
+2026-12-08 02:44:56  Drop: Star Remnant (Limited) x2
+2026-12-08 02:44:56  Star Remnant (Limited) +2 | Session Total: 4
+2026-12-08 02:45:00  Drop: Gems x150 [Common]
+2026-12-08 02:45:04  Star Remnant (Limited) +2 | Session Total: 6
+2026-12-08 02:45:05  Drop: Star Remnant (Limited) x2
+2026-12-08 02:45:15  Star Remnant (Limited) +5 | Session Total: 11
+2026-12-08 02:45:18  Drop: Gems x450
+2026-12-08 02:45:18  Gems +450 | Session Total: 900
+2026-12-08 02:45:25  Drop: Stat Cube x3 [Mythic]
+2026-12-08 02:45:25  Stat Cube +3 | Session Total: 4
+2026-12-08 02:45:28  Drop: Gems x450
+2026-12-08 02:45:29  Gems +450 | Session Total: 1350
+2026-12-08 02:45:35  Drop: Perfect Stat Cube x3 [Mythic]
+2026-12-08 02:45:35  Perfect Stat Cube +3 | Session Total: 3
+2026-12-08 02:45:38  Drop: Star Remnant (Limited) x5
+2026-12-08 02:45:48  Joining public server
