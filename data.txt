@@ -1,4 +1,4 @@
-#updated 2026-12-08 10:53:55
+#updated 2026-12-08 11:09:00
 #shop Aotma
 2026-12-01 17:49:26  Joining Daily challenge
 2026-12-01 17:49:26  Joining public server
@@ -1417,3 +1417,19 @@
 2026-12-08 10:49:32  Victory | Collecting rewards
 2026-12-08 10:49:42  Drop: Money (Dungeon) x316 [Common]
 2026-12-08 10:49:51  Dungeon Map Detected [Fabled Kingdom]
+2026-12-08 11:00:00  Victory | Collecting rewards
+2026-12-08 11:00:28  Dungeon Map Detected [Otherworldly Plane]
+2026-12-08 11:07:16  Victory | Collecting rewards
+2026-12-08 11:07:28  Gems +450 | Session Total: 450
+2026-12-08 11:07:29  Drop: Gems x450 [Common]
+2026-12-08 11:07:35  Star Remnant (Limited) +5 | Session Total: 5
+2026-12-08 11:07:36  Drop: Star Remnant (Limited) x5
+2026-12-08 11:07:43  Stat Cube +3 | Session Total: 3
+2026-12-08 11:07:44  Drop: Stat Cube x3
+2026-12-08 11:07:51  Drop: Gems x450 [Common]
+2026-12-08 11:07:51  Gems +450 | Session Total: 900
+2026-12-08 11:08:00  Gems +450 | Session Total: 1350
+2026-12-08 11:08:08  Gems +450 | Session Total: 1800
+2026-12-08 11:08:15  Cursed Token +3 | Session Total: 3
+2026-12-08 11:08:25  Gems +450 | Session Total: 2250
+2026-12-08 11:08:35  Joining public server
