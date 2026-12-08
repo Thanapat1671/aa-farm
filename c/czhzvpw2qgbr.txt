@@ -1,4 +1,4 @@
-#updated 2026-12-08 11:09:00
+#updated 2026-12-08 11:19:01
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -1125,3 +1125,7 @@
 2026-12-08 11:08:15  Cursed Token +3 | Session Total: 3
 2026-12-08 11:08:25  Gems +450 | Session Total: 2250
 2026-12-08 11:08:35  Joining public server
+2026-12-08 11:09:14  Dungeon Map Detected [Dungeon Throne]
+2026-12-08 11:16:40  Victory | Collecting rewards
+2026-12-08 11:16:45  Drop: Money (Dungeon) x59 [Common]
+2026-12-08 11:17:14  Dungeon Map Detected [Strange Town]
