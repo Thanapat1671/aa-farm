@@ -1,4 +1,4 @@
-#updated 2026-12-08 09:26:08
+#updated 2026-12-08 09:38:30
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -1079,3 +1079,8 @@
 2026-12-08 09:24:22  Victory | Collecting rewards
 2026-12-08 09:24:36  Drop: Money (Dungeon) x267 [Common]
 2026-12-08 09:25:02  Dungeon Map Detected [Cursed Festival]
+2026-12-08 09:29:51  Victory | Collecting rewards
+2026-12-08 09:30:14  Dungeon Map Detected [Walled City]
+2026-12-08 09:36:53  Victory | Collecting rewards
+2026-12-08 09:36:59  Drop: Money (Dungeon) x43 [Common]
+2026-12-08 09:37:07  Dungeon Map Detected [Spirit Town]
