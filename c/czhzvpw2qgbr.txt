@@ -1,4 +1,4 @@
-#updated 2026-12-08 08:56:27
+#updated 2026-12-08 09:26:08
 #shop Aotma
 #customer Aotma1671
 #start 2026-12-03 01:30:19
@@ -1070,3 +1070,12 @@
 2026-12-08 08:52:50  Joining public server
 2026-12-08 08:52:50  Starting Mode 1 | Gamemode: Dungeons | Map: Planet Greenie | Act 1 | Runs: 10 runs
 2026-12-08 08:53:24  Dungeon Map Detected [Sky Island]
+2026-12-08 09:05:25  Victory | Collecting rewards
+2026-12-08 09:06:03  Dungeon Map Detected [Strange Town]
+2026-12-08 09:10:35  Victory | Collecting rewards
+2026-12-08 09:11:23  Dungeon Map Detected [Assassin Park]
+2026-12-08 09:18:16  Victory | Collecting rewards
+2026-12-08 09:18:44  Dungeon Map Detected [Magic Town]
+2026-12-08 09:24:22  Victory | Collecting rewards
+2026-12-08 09:24:36  Drop: Money (Dungeon) x267 [Common]
+2026-12-08 09:25:02  Dungeon Map Detected [Cursed Festival]
